@@ -1,0 +1,40 @@
+from django.urls import path
+
+from mailings.apps import MailingsConfig
+from mailings.views import (
+    EmailListView,
+    EmailDetailView,
+    EmailDeleteView,
+    EmailUpdateView,
+    EmailCreateView,
+    RecipientDetailView,
+    RecipientListView,
+    RecipientCreateView,
+    RecipientUpdateView,
+    RecipientDeleteView,
+    MailingCreateView,
+    MailingUpdateView,
+    MailingDeleteView,
+    MailingDetailView,
+    MailingListView,
+)
+
+app_name = MailingsConfig.name
+
+urlpatterns = [
+    path("email/", EmailListView.as_view(), name="email"),
+    path("email/<int:pk>/", EmailDetailView.as_view(), name="email_detail"),
+    path("email/new/", EmailCreateView.as_view(), name="email_new"),
+    path("email/<int:pk>/update/", EmailUpdateView.as_view(), name="email_update"),
+    path("email/<int:pk>/delete/", EmailDeleteView.as_view(), name="email_delete"),
+    path("recipient/", RecipientListView.as_view(), name="recipients"),
+    path("recipient/new/", RecipientCreateView.as_view(), name="recipient_new"),
+    path("recipient/<int:pk>/update/", RecipientUpdateView.as_view(), name="recipient_update"),
+    path("recipient/<int:pk>/delete/", RecipientDeleteView.as_view(), name="recipient_delete"),
+    path("recipient/<int:pk>/", RecipientDetailView.as_view(), name="recipient_detail"),
+    path("mailing/", MailingListView.as_view(), name="mailing"),
+    path("mailing/new/", MailingCreateView.as_view(), name="mailing_new"),
+    path("mailing/<int:pk>/update/", MailingUpdateView.as_view(), name="mailing_update"),
+    path("mailing/<int:pk>/delete/", MailingDeleteView.as_view(), name="mailing_delete"),
+    path("mailing/<int:pk>/", MailingDetailView.as_view(), name="mailing_detail"),
+]
