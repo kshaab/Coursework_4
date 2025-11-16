@@ -1,5 +1,7 @@
 from pathlib import Path
 import os
+
+from django.core.checks import templates
 from dotenv import load_dotenv
 
 load_dotenv(override=True)
@@ -97,3 +99,6 @@ MEDIA_ROOT = BASE_DIR / "media"
 MEDIA_URL = "/media/"
 
 AUTH_USER_MODEL = "users.User"
+
+LOGIN_REDIRECT_URL = "home_page"
+LOGOUT_REDIRECT_URL = "home_page"

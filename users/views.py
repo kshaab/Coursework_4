@@ -19,7 +19,7 @@ class UserUpdateView(LoginRequiredMixin, UpdateView):
     model = User
     form_class = UserUpdateForm
     template_name = "profile_edit.html"
-    success_url = reverse_lazy("users:profile_edit")
+    success_url = reverse_lazy("users:profile")
 
     def get_object(self, queryset=None):
         return self.request.user
@@ -28,4 +28,7 @@ class UserUpdateView(LoginRequiredMixin, UpdateView):
 class UserDetailView(LoginRequiredMixin, DetailView):
     model = User
     template_name = "profile.html"
-    context_object_name = "user"
+    context_object_name = "user_profile"
+
+    def get_object(self, queryset=None):
+        return self.request.user

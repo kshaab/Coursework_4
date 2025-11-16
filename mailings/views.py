@@ -1,9 +1,12 @@
 from django.urls import reverse_lazy, reverse
-from django.views.generic import CreateView, UpdateView, DeleteView, ListView, DetailView
+from django.views.generic import CreateView, UpdateView, DeleteView, ListView, DetailView, TemplateView
 
 from mailings.forms import EmailForm, RecipientsForm, MailingForm
 from mailings.models import Email, Recipient, Mailing
 
+
+class HomeView(TemplateView):
+    template_name = "index.html"
 
 class EmailCreateView(CreateView):
     model = Email

@@ -16,7 +16,7 @@ from mailings.views import (
     MailingUpdateView,
     MailingDeleteView,
     MailingDetailView,
-    MailingListView,
+    MailingListView, HomeView,
 )
 
 app_name = MailingsConfig.name

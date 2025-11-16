@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .home-container {
+        height: 70vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .home-title {
+        font-size: 48px;
+        font-weight: bold;
+        margin-bottom: 40px;
+    }
+
+    .home-welcome {
+        font-size: 40px;
+        font-weight: 600;
+        margin-bottom: 40px;
+    }
+
+    .home-buttons {
+        display: flex;
+        gap: 20px;
+    }
+</style>
+<div class="home-container">
+    <div class="home-title">SendFlow</div>
+    <div class="home-welcome">Добро пожаловать в наш сервис рассылок!</div>
+    <div class="home-buttons">
+        {% if user.is_authenticated %}
+        <a href="{% url 'mailings:email' %}" class="btn btn-primary btn-lg">Сообщения</a>
+        <a href="{% url 'mailings:recipients' %}" class="btn btn-primary btn-lg">Получатели</a>
+        <a href="{% url 'mailings:mailing' %}" class="btn btn-primary btn-lg">Рассылки</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
