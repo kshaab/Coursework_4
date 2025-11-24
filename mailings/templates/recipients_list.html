@@ -1,10 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+    <h1 class="display-4">Получатели рассылки</h1>
+    <a href="{% url 'mailings:recipient_new' %}" class="btn btn-primary btn-lg mt-4">
+        Добавить получателя
+    </a>
+</div>
+<div class="container mt-5">
+    <div class="row g-4">
+        {% for recipient in recipients %}
+        <div class="col-sm-6 col-md-4 col-lg-3 d-flex">
+            <div class="card flex-fill text-center shadow-sm h-100">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title text-truncate">{{ recipient.email }}</h5>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'mailings:recipient_detail' recipient.id  %}" class="btn btn-primary mt-auto">
+                            Посмотреть получателя
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+     {% if page_obj.has_other_pages %}
+        <nav aria-label="Навигация по страницам" class="mt-5">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                    <li class="page-item"><a class="page-link" href="?page=1">Первая</a></li>
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">‹</a></li>
+                {% endif %}
 
-</body>
-</html>
+                {% for num in page_obj.paginator.page_range %}
+                    {% if num == page_obj.number %}
+                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                    {% else %}
+                        <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                    {% endif %}
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">›</a></li>
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Последняя</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    {% endif %}
+</div>
+{% endblock %}

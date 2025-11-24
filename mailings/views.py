@@ -34,13 +34,15 @@ class EmailDeleteView(DeleteView):
 class EmailListView(ListView):
     model = Email
     template_name = "email_list.html"
-    context_object_name = "mail"
+    context_object_name = "emails"
+    paginate_by = 3
+    ordering = ["id"]
 
 
 class EmailDetailView(DetailView):
     model = Email
     template_name = "email_detail.html"
-    context_object_name = "mail_detail"
+    context_object_name = "email"
 
 
 class RecipientCreateView(CreateView):
@@ -48,14 +50,14 @@ class RecipientCreateView(CreateView):
     form_class = RecipientsForm
     template_name = "recipient_form.html"
     context_object_name = "recipient"
-    success_url = reverse_lazy("mailings:recipient")
+    success_url = reverse_lazy("mailings:recipients")
 
 
 class RecipientUpdateView(UpdateView):
     model = Recipient
     form_class = RecipientsForm
     template_name = "recipient_form.html"
-    success_url = reverse_lazy("mailings:recipient")
+    success_url = reverse_lazy("mailings:recipients")
 
     def get_success_url(self):
         return reverse("mailings:recipient_detail", args=[self.kwargs.get("pk")])
@@ -64,18 +66,21 @@ class RecipientUpdateView(UpdateView):
 class RecipientDeleteView(DeleteView):
     model = Recipient
     template_name = "recipient_confirm_delete.html"
-    success_url = reverse_lazy("mailings:recipient")
+    success_url = reverse_lazy("mailings:recipients")
 
 
 class RecipientListView(ListView):
     model = Recipient
     template_name = "recipients_list.html"
+    context_object_name = "recipients"
+    paginate_by = 4
+    ordering = ["id"]
 
 
 class RecipientDetailView(DetailView):
     model = Recipient
     template_name = "recipient_detail.html"
-    context_object_name = "recipient_detail"
+    context_object_name = "recipient"
 
 
 class MailingCreateView(CreateView):
