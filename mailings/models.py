@@ -42,11 +42,15 @@ class Mailing(models.Model):
     def __str__(self):
         return f"Рассылка {self.id}: {self.status}"
 
+    class Meta:
+        verbose_name = "Рассылка"
+        verbose_name_plural = "Рассылки"
+
 
 class MailingAttempt(models.Model):
     status_choices = [
         ("success", "Успешно"),
-        ("failed", "Неуспешно"),
+        ("failed", "Не успешно"),
     ]
     date_time = models.DateTimeField(verbose_name="Время попытки")
     status = models.CharField(max_length=20, verbose_name="Статус попытки", choices=status_choices)

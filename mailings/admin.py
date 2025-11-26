@@ -9,7 +9,7 @@ class EmailAdmin(admin.ModelAdmin):
 
 
 @admin.register(Recipient)
-class ProductAdmin(admin.ModelAdmin):
+class RecipientAdmin(admin.ModelAdmin):
     list_display = ("id", "email", "full_name", "comment")
     list_filter = ("email",)
     search_fields = (
@@ -19,7 +19,7 @@ class ProductAdmin(admin.ModelAdmin):
 
 
 @admin.register(Mailing)
-class ContactsAdmin(admin.ModelAdmin):
+class MailingAdmin(admin.ModelAdmin):
     list_display = ("first_send", "last_send", "status")
     list_filter = ("status",)
 

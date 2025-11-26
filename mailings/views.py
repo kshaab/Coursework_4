@@ -88,7 +88,7 @@ class MailingCreateView(CreateView):
     form_class = MailingForm
     template_name = "mailing_form.html"
     context_object_name = "mailing"
-    success_url = reverse_lazy("mailings:mailing_detail")
+    success_url = reverse_lazy("mailings:mailing")
 
 
 class MailingUpdateView(UpdateView):
@@ -116,4 +116,4 @@ class MailingListView(ListView):
 class MailingDetailView(DetailView):
     model = Mailing
     template_name = "mailing_detail.html"
-    context_object_name = "mailing_detail"
+    context_object_name = "mailing"
