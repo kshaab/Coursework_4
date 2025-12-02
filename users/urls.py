@@ -11,6 +11,6 @@ urlpatterns = [
     path("register/", UserCreateView.as_view(), name="registration"),
     path("profile/edit/", UserUpdateView.as_view(), name="profile_edit"),
     path("profile/", UserDetailView.as_view(), name="profile"),
-    path("<int:pk>/block/", BlockUserView.as_view(), name="block_user"),
+    path("users/<int:pk>/block/", BlockUserView.as_view(), name="block_user"),
     path("users/", UserListView.as_view(), name="users_list"),
 ]

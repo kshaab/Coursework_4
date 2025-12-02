@@ -126,6 +126,11 @@ class MailingCreateView(CreateView):
     context_object_name = "mailing"
     success_url = reverse_lazy("mailings:mailing")
 
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["users"] = self.request.user
+        return kwargs
+
     def form_valid(self, form):
         form.instance.owner = self.request.user
         return super().form_valid(form)
@@ -155,8 +160,8 @@ class MailingListView(ListView):
     def get_queryset(self):
         user = self.request.user
         if user.has_perm("mailings.can_view_all_mailings"):
-            return Recipient.objects.all()
-        return Recipient.objects.filter(owner=user)
+            return Mailing.objects.all().order_by("-id")
+        return Mailing.objects.filter(owner=user).order_by("-id")
 
 
 class MailingDetailView(DetailView):
@@ -166,7 +171,7 @@ class MailingDetailView(DetailView):
 
 
 class MailingsRunView(View):
-    def run_mailing(self, request, pk):
+    def get(self, request, pk):
         mailing = get_object_or_404(Mailing, pk=pk)
         MailingAttemptService.send_email(mailing)
         return redirect("mailings:mailing_detail", pk=pk)

@@ -38,7 +38,8 @@ class UserDetailView(LoginRequiredMixin, DetailView):
 class UserListView(LoginRequiredMixin, ListView):
     model = User
     template_name = "users_list.html"
-    context_object_name = "user_list"
+    context_object_name = "users"
+    permission_required = "users.can_view_all_users"
 
 class BlockUserView(PermissionRequiredMixin, View):
     permission_required = "mailings.can_block_users"
@@ -46,4 +47,4 @@ class BlockUserView(PermissionRequiredMixin, View):
         user = get_object_or_404(User, pk=pk)
         user.is_active = False
         user.save()
-        return redirect("users_list")
+        return redirect("users:users_list")

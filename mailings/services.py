@@ -1,9 +1,11 @@
+from django.core.cache import cache
 from django.utils import timezone
 
 from django.core.mail import send_mail
 
 from crswrk_4 import settings
-from mailings.models import MailingAttempt
+from mailings.models import MailingAttempt, Email, Recipient, Mailing
+from crswrk_4.settings import CACHE_ENABLED
 
 
 class MailingAttemptService:
@@ -38,3 +40,44 @@ class MailingAttemptService:
                 server_response=response,
                 date_time=timezone.now(),
             )
+
+class MailingsService:
+
+    @staticmethod
+    def get_emails_from_cache():
+        """Список сообщений с низкоуровневым кешированием"""
+        if not CACHE_ENABLED:
+            return Email.objects.all()
+        key = "email"
+        email = cache.get(key)
+        if email is not None:
+            return email
+        email = list(Email.objects.all())
+        cache.set(key, email)
+        return email
+
+    @staticmethod
+    def get_recipients_from_cache():
+        """Список получателей с низкоуровневым кешированием"""
+        if not CACHE_ENABLED:
+            return Recipient.objects.all()
+        key = "recipient"
+        recipient = cache.get(key)
+        if recipient is not None:
+            return recipient
+        recipient = list(Recipient.objects.all())
+        cache.set(key, recipient)
+        return recipient
+
+    @staticmethod
+    def get_mailing_from_cache():
+        """Список рассылок с низкоуровневым кешированием"""
+        if not CACHE_ENABLED:
+            return Mailing.objects.all()
+        key = "mailing"
+        mailing = cache.get(key)
+        if mailing is not None:
+            return mailing
+        mailing = list(Mailing.objects.all())
+        cache.set(key, mailing)
+        return mailing
