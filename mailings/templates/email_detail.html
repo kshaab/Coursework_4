@@ -13,8 +13,10 @@
            Назад
        </a>
          {% if user.is_authenticated %}
+             {% if email.owner == user %}
              <a href="{% url 'mailings:email_update' email.id %}" class="btn btn-primary px-4">Редактировать</a>
              <a href="{% url 'mailings:email_delete' email.id %}" class="btn btn-danger px-4">Удалить</a>
+             {% endif %}
          {% endif %}
       </div>
     </div>

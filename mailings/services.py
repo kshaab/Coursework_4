@@ -16,7 +16,7 @@ class MailingAttemptService:
             try:
                 result = send_mail(
                 subject=mailing.email.subject,
-                message=mailing.email.body,
+                message=mailing.email.message,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 recipient_list=[recipient.email],
                 fail_silently=False,

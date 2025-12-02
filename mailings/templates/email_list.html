@@ -2,10 +2,16 @@
 {% load static %}
 {% block content %}
 <div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
-    <h1 class="display-4">Ваши сообщения для рассылок</h1>
+      {% if perms.mailings.can_view_all_emails %}
+    <h1 class="display-4">Все сообщения для рассылок</h1>
+    {% else %}
+     <h1 class="display-4">Мои сообщения для рассылок</h1>
+    {% endif %}
+    {% if not perms.mailings.can_view_all_emails %}
     <a href="{% url 'mailings:email_new' %}" class="btn btn-primary btn-lg mt-4">
         Создать сообщение
     </a>
+    {% endif %}
 </div>
 <div class="container mt-5">
     <div class="row g-4">

@@ -23,6 +23,7 @@
                         </a>
                         <div>
                             {% if user.is_authenticated %}
+                                {% if recipient.owner == user %}
                             <a href="{% url 'mailings:recipient_update' recipient.id %}"
                                class="btn btn-primary px-4 me-2">
                                 Редактировать
@@ -31,6 +32,7 @@
                                class="btn btn-danger px-4">
                                 Удалить
                             </a>
+                                {% endif %}
                             {% endif %}
                         </div>
                     </div>

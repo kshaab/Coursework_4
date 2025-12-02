@@ -1,8 +1,9 @@
-from django.conf import settings
-from django.contrib.auth.mixins import LoginRequiredMixin
-from django.core.mail import send_mail
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.contrib.auth.views import LogoutView
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, UpdateView, DetailView
+from django.views import View
+from django.views.generic import CreateView, UpdateView, DetailView, ListView
 
 from users.forms import UserRegisterForm, UserUpdateForm
 from users.models import User
@@ -32,3 +33,17 @@ class UserDetailView(LoginRequiredMixin, DetailView):
 
     def get_object(self, queryset=None):
         return self.request.user
+
+
+class UserListView(LoginRequiredMixin, ListView):
+    model = User
+    template_name = "users_list.html"
+    context_object_name = "user_list"
+
+class BlockUserView(PermissionRequiredMixin, View):
+    permission_required = "mailings.can_block_users"
+    def get(self, request, pk):
+        user = get_object_or_404(User, pk=pk)
+        user.is_active = False
+        user.save()
+        return redirect("users_list")

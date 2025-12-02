@@ -1,18 +1,32 @@
+from django.contrib.auth.mixins import PermissionRequiredMixin
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy, reverse
+from django.views import View
 from django.views.generic import CreateView, UpdateView, DeleteView, ListView, DetailView, TemplateView
 
 from mailings.forms import EmailForm, RecipientsForm, MailingForm
-from mailings.models import Email, Recipient, Mailing
+from mailings.models import Email, Recipient, Mailing, MailingAttempt
+from mailings.services import MailingAttemptService
 
 
 class HomeView(TemplateView):
     template_name = "index.html"
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["mailings_count"] = Mailing.objects.count()
+        context["active_mailings_count"] = Mailing.objects.filter(status="Запущена").count()
+        context["unique_recipients_count"] = Recipient.objects.values("email").distinct().count()
+        return context
 
 class EmailCreateView(CreateView):
     model = Email
     form_class = EmailForm
     template_name = "email_form.html"
     success_url = reverse_lazy("mailings:email")
+
+    def form_valid(self, form):
+        form.instance.owner = self.request.user
+        return super().form_valid(form)
 
 
 class EmailUpdateView(UpdateView):
@@ -38,11 +52,23 @@ class EmailListView(ListView):
     paginate_by = 3
     ordering = ["id"]
 
+    def get_queryset(self):
+        user = self.request.user
+        if user.has_perm("mailings.can_view_all_emails"):
+            return Email.objects.all()
+        return Email.objects.filter(owner=user)
+
 
 class EmailDetailView(DetailView):
     model = Email
     template_name = "email_detail.html"
     context_object_name = "email"
+
+    def get_queryset(self):
+        qs = super().get_queryset()
+        if self.request.user.has_perm("mailings.can_view_all_emails"):
+            return qs
+        return qs.filter(owner=self.request.user)
 
 
 class RecipientCreateView(CreateView):
@@ -51,6 +77,10 @@ class RecipientCreateView(CreateView):
     template_name = "recipient_form.html"
     context_object_name = "recipient"
     success_url = reverse_lazy("mailings:recipients")
+
+    def form_valid(self, form):
+        form.instance.owner = self.request.user
+        return super().form_valid(form)
 
 
 class RecipientUpdateView(UpdateView):
@@ -76,6 +106,12 @@ class RecipientListView(ListView):
     paginate_by = 4
     ordering = ["id"]
 
+    def get_queryset(self):
+        user = self.request.user
+        if user.has_perm("mailings.can_view_all_recipients"):
+            return Recipient.objects.all()
+        return Recipient.objects.filter(owner=user)
+
 
 class RecipientDetailView(DetailView):
     model = Recipient
@@ -89,6 +125,10 @@ class MailingCreateView(CreateView):
     template_name = "mailing_form.html"
     context_object_name = "mailing"
     success_url = reverse_lazy("mailings:mailing")
+
+    def form_valid(self, form):
+        form.instance.owner = self.request.user
+        return super().form_valid(form)
 
 
 class MailingUpdateView(UpdateView):
@@ -112,8 +152,45 @@ class MailingListView(ListView):
     template_name = "mailing_list.html"
     context_object_name = "mailings"
 
+    def get_queryset(self):
+        user = self.request.user
+        if user.has_perm("mailings.can_view_all_mailings"):
+            return Recipient.objects.all()
+        return Recipient.objects.filter(owner=user)
+
 
 class MailingDetailView(DetailView):
     model = Mailing
     template_name = "mailing_detail.html"
     context_object_name = "mailing"
+
+
+class MailingsRunView(View):
+    def run_mailing(self, request, pk):
+        mailing = get_object_or_404(Mailing, pk=pk)
+        MailingAttemptService.send_email(mailing)
+        return redirect("mailings:mailing_detail", pk=pk)
+
+
+class MailingReportView(ListView):
+    model = MailingAttempt
+    template_name = "mailing_report.html"
+    context_object_name = "attempts"
+
+    def get_queryset(self):
+        user = self.request.user
+        if user.has_perm("mailings.can_view_all_mailings"):
+            return MailingAttempt.objects.all().order_by("-date_time")
+        return MailingAttempt.objects.filter(
+            mailing__owner=user
+        ).order_by("-date_time")
+
+
+class DisableMailingView(PermissionRequiredMixin, View):
+    permission_required = "mailings.can_disable_mailings"
+
+    def get(self, request, pk):
+        mailing = get_object_or_404(Mailing, pk=pk)
+        mailing.is_active = False
+        mailing.save()
+        return redirect("mailings:mailing_detail", pk=pk)

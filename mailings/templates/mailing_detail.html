@@ -13,10 +13,10 @@
                         <strong>Статус: </strong> {{ mailing.status }}
                     </p>
                     <p class="fs-5 mb-2">
-                        <strong>Первая отправка: </strong> {{ mailing.first_send }}
+                        <strong>Первая отправка: </strong> {{ mailing.first_send|date:"d.m.Y H:i"  }}
                     </p>
                     <p class="fs-5 mb-4">
-                        <strong>Окончание отправки: </strong> {{ mailing.last_send }}
+                        <strong>Окончание отправки: </strong> {{ mailing.last_send|date:"d.m.Y H:i"  }}
                     </p>
                     <p class="fs-5 mb-4">
                         <strong>Сообщение: </strong> {{ mailing.email.subject }}
@@ -36,6 +36,19 @@
                         </a>
                         <div>
                             {% if user.is_authenticated %}
+                                {% if mailing.owner == user %}
+                            <a href="{% url 'mailings:mailing_send' mailing.id %}"
+                               class="btn btn-primary px-4 me-2">
+                                Запустить рассылку
+                            </a>
+                            {% if perms.mailings.can_disable_mailings %}
+                                {% if mailing.is_active %}
+                                    <a href="{% url 'mailings:disable_mailing' mailing.id %}"
+                                       class="btn btn-warning px-4 me-2">
+                                        Отключить рассылку
+                                    </a>
+                                {% endif %}
+                            {% endif %}
                             <a href="{% url "mailings:mailing_update" mailing.id %}"
                                class="btn btn-primary px-4 me-2">
                                 Редактировать
@@ -44,6 +57,7 @@
                                class="btn btn-danger px-4">
                                 Удалить
                             </a>
+                                {% endif %}
                             {% endif %}
                         </div>
                     </div>
