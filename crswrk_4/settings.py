@@ -1,7 +1,6 @@
-from pathlib import Path
 import os
+from pathlib import Path
 
-from django.core.checks import templates
 from dotenv import load_dotenv
 
 load_dotenv(override=True)

@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from mailings.models import Email, Recipient, Mailing
+from mailings.models import Email, Mailing, Recipient
 
 
 @admin.register(Email)
@@ -22,4 +22,3 @@ class RecipientAdmin(admin.ModelAdmin):
 class MailingAdmin(admin.ModelAdmin):
     list_display = ("first_send", "last_send", "status")
     list_filter = ("status",)
-

@@ -1,11 +1,10 @@
 from django.core.cache import cache
+from django.core.mail import send_mail
 from django.utils import timezone
 
-from django.core.mail import send_mail
-
 from crswrk_4 import settings
-from mailings.models import MailingAttempt, Email, Recipient, Mailing
 from crswrk_4.settings import CACHE_ENABLED
+from mailings.models import Email, Mailing, MailingAttempt, Recipient
 
 
 class MailingAttemptService:
@@ -17,11 +16,11 @@ class MailingAttemptService:
         for recipient in recipients:
             try:
                 result = send_mail(
-                subject=mailing.email.subject,
-                message=mailing.email.message,
-                from_email=settings.DEFAULT_FROM_EMAIL,
-                recipient_list=[recipient.email],
-                fail_silently=False,
+                    subject=mailing.email.subject,
+                    message=mailing.email.message,
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[recipient.email],
+                    fail_silently=False,
                 )
                 if result == 1:
                     status = "success"
@@ -40,6 +39,7 @@ class MailingAttemptService:
                 server_response=response,
                 date_time=timezone.now(),
             )
+
 
 class MailingsService:
 

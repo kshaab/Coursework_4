@@ -1,6 +1,6 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth.forms import SetPasswordForm
+from django.contrib.auth.forms import SetPasswordForm, UserCreationForm
+
 from users.models import User
 
 
@@ -35,6 +35,7 @@ class UserUpdateForm(StyleFormMixin, forms.ModelForm):
 
 class PasswordResetRequestForm(forms.Form, StyleFormMixin):
     email = forms.EmailField()
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if "email" in self.fields:
@@ -45,4 +46,6 @@ class SetNewPasswordForm(SetPasswordForm, StyleFormMixin):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for field_name in self.fields:
-            self.fields[field_name].widget.attrs.update({"class": "form-control", "placeholder": self.fields[field_name].label})
+            self.fields[field_name].widget.attrs.update(
+                {"class": "form-control", "placeholder": self.fields[field_name].label}
+            )

@@ -1,6 +1,8 @@
 from django.core.management.base import BaseCommand
+
 from mailings.models import Mailing
 from mailings.services import MailingAttemptService
+
 
 class Command(BaseCommand):
     def handle(self, *args, **kwargs):

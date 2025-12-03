@@ -1,13 +1,12 @@
-from django.utils import timezone
-
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.shortcuts import get_object_or_404, redirect
-from django.urls import reverse_lazy, reverse
+from django.urls import reverse, reverse_lazy
+from django.utils import timezone
 from django.views import View
-from django.views.generic import CreateView, UpdateView, DeleteView, ListView, DetailView, TemplateView
+from django.views.generic import CreateView, DeleteView, DetailView, ListView, TemplateView, UpdateView
 
-from mailings.forms import EmailForm, RecipientsForm, MailingForm
-from mailings.models import Email, Recipient, Mailing, MailingAttempt
+from mailings.forms import EmailForm, MailingForm, RecipientsForm
+from mailings.models import Email, Mailing, MailingAttempt, Recipient
 from mailings.services import MailingAttemptService
 
 
@@ -15,16 +14,17 @@ class HomeView(TemplateView):
     template_name = "index.html"
 
     def get_context_data(self, **kwargs):
-            context = super().get_context_data(**kwargs)
-            now = timezone.now()
-            context["mailings_count"] = Mailing.objects.count()
-            context["active_mailings_count"] = Mailing.objects.filter(
-                status="started",
-                first_send__lte=now,
-                last_send__gte=now,
-            ).count()
-            context["unique_recipients_count"] = Recipient.objects.values("email").distinct().count()
-            return context
+        context = super().get_context_data(**kwargs)
+        now = timezone.now()
+        context["mailings_count"] = Mailing.objects.count()
+        context["active_mailings_count"] = Mailing.objects.filter(
+            status="started",
+            first_send__lte=now,
+            last_send__gte=now,
+        ).count()
+        context["unique_recipients_count"] = Recipient.objects.values("email").distinct().count()
+        return context
+
 
 class EmailCreateView(CreateView):
     model = Email
@@ -199,9 +199,7 @@ class MailingReportView(ListView):
         user = self.request.user
         if user.has_perm("mailings.can_view_all_mailings"):
             return MailingAttempt.objects.select_related("mailing").order_by("-date_time")
-        return MailingAttempt.objects.filter(
-            mailing__owner=user
-        ).order_by("-date_time")
+        return MailingAttempt.objects.filter(mailing__owner=user).order_by("-date_time")
 
 
 class DisableMailingView(PermissionRequiredMixin, View):

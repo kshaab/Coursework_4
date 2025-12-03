@@ -1,6 +1,6 @@
 from django import forms
 
-from mailings.models import Email, Recipient, Mailing
+from mailings.models import Email, Mailing, Recipient
 
 
 class StyleFormMixin:
@@ -55,4 +55,3 @@ class MailingForm(StyleFormMixin, forms.ModelForm):
         super().__init__(*args, **kwargs)
         self.fields["email"].queryset = Email.objects.filter(owner=user)
         self.fields["recipients"].queryset = Recipient.objects.filter(owner=user)
-

@@ -7,7 +7,12 @@ class Email(models.Model):
     subject = models.CharField(max_length=255, verbose_name="Тема письма")
     message = models.TextField(verbose_name="Письмо")
     owner = models.ForeignKey(
-        to=User, on_delete=models.SET_NULL, related_name="emails", verbose_name="Владелец сообщения", blank=True, null=True
+        to=User,
+        on_delete=models.SET_NULL,
+        related_name="emails",
+        verbose_name="Владелец сообщения",
+        blank=True,
+        null=True,
     )
 
     def __str__(self):
@@ -19,7 +24,6 @@ class Email(models.Model):
         permissions = [
             ("can_view_all_emails", "Просмотр всех сообщений"),
         ]
-
 
 
 class Recipient(models.Model):

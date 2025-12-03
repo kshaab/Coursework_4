@@ -5,30 +5,27 @@
         {% if user.is_authenticated %}
             {% if perms.mailings.can_view_all_emails %}
                 <a href="{% url 'mailings:email' %}" class="p-2 btn btn-outline-primary" >Все сообщения</a>
+            {% else %}
+                <a href="{% url 'mailings:email' %}" class="p-2 btn btn-outline-primary" >Мои сообщения</a>
             {% endif %}
             {% if perms.mailings.can_view_all_recipients %}
                 <a href="{% url 'mailings:recipients' %}" class="p-2 btn btn-outline-primary" >Все получатели</a>
+            {% else %}
+                <a href="{% url 'mailings:recipients' %}" class="p-2 btn btn-outline-primary" >Мои получатели</a>
             {% endif %}
             {% if perms.mailings.can_view_all_mailings %}
                 <a href="{% url 'mailings:mailing' %}" class="p-2 btn btn-outline-primary" > Все Рассылки</a>
+            {% else %}
+                <a href="{% url 'mailings:mailing' %}" class="p-2 btn btn-outline-primary" > Мои Рассылки</a>
+                <a class="p-2 btn btn-outline-primary" href="{% url 'mailings:mailings_report' %}">
+                   Мои попытки рассылок
+               </a>
             {% endif %}
             {% if perms.mailings.can_view_all_users%}
                 <a href="{% url 'users:users_list' %}" class="p-2 btn btn-outline-primary" > Все пользователи</a>
                 <a class="p-2 btn btn-outline-primary" href="{% url 'mailings:mailings_report' %}">
                    Попытки рассылок
                 </a>
-            {% endif %}
-            {% if not perms.mailings.can_view_all_emails %}
-                <a href="{% url 'mailings:email' %}" class="p-2 btn btn-outline-primary" >Мои сообщения</a>
-            {% endif %}
-            {% if not perms.mailings.can_view_all_recipients %}
-                <a href="{% url 'mailings:recipients' %}" class="p-2 btn btn-outline-primary" >Мои получатели</a>
-            {% endif %}
-            {% if not perms.mailings.can_view_all_mailings %}
-                <a href="{% url 'mailings:mailing' %}" class="p-2 btn btn-outline-primary" > Мои Рассылки</a>
-               <a class="p-2 btn btn-outline-primary" href="{% url 'mailings:mailings_report' %}">
-                   Мои попытки рассылок
-               </a>
             {% endif %}
             <a class="p-2 btn btn-outline-primary" href="{% url 'users:profile' %}">Профиль</a>
             <a class="p-2 btn btn-outline-primary" href="{% url 'users:logout' %}">Выход</a>

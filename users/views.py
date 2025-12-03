@@ -3,12 +3,12 @@ import secrets
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.core.mail import send_mail
 from django.shortcuts import get_object_or_404, redirect, render
-from django.urls import reverse_lazy, reverse
+from django.urls import reverse, reverse_lazy
 from django.views import View
-from django.views.generic import CreateView, UpdateView, DetailView, ListView
+from django.views.generic import CreateView, DetailView, ListView, UpdateView
 
 from crswrk_4.settings import EMAIL_HOST_USER
-from users.forms import UserRegisterForm, UserUpdateForm, PasswordResetRequestForm, SetNewPasswordForm
+from users.forms import PasswordResetRequestForm, SetNewPasswordForm, UserRegisterForm, UserUpdateForm
 from users.models import User
 
 
@@ -28,18 +28,18 @@ class UserCreateView(CreateView):
         url = f"http://{host}/users/email-confirm/{token}"
         send_mail(
             subject="Подтверждение почты",
-            message= f"Привет! Для подтверждения почты перейди по ссылке {url}",
+            message=f"Привет! Для подтверждения почты перейди по ссылке {url}",
             from_email=EMAIL_HOST_USER,
             recipient_list=[user.email],
         )
         return super().form_valid(form)
+
 
 def email_verification(request, token):
     user = get_object_or_404(User, token=token)
     user.is_active = True
     user.save()
     return redirect(reverse("users:login"))
-
 
 
 class UserUpdateView(LoginRequiredMixin, UpdateView):
@@ -67,8 +67,10 @@ class UserListView(LoginRequiredMixin, ListView):
     context_object_name = "users"
     permission_required = "users.can_view_all_users"
 
+
 class BlockUserView(PermissionRequiredMixin, View):
     permission_required = "mailings.can_block_users"
+
     def get(self, request, pk):
         user = get_object_or_404(User, pk=pk)
         user.is_active = False
@@ -80,10 +82,11 @@ class PasswordResetRequestView(View):
     def get(self, request):
         form = PasswordResetRequestForm()
         return render(request, "password_reset_request.html", {"form": form})
+
     def post(self, request):
         form = PasswordResetRequestForm(request.POST)
         if form.is_valid():
-            email = form.cleaned_data['email']
+            email = form.cleaned_data["email"]
             user = User.objects.filter(email=email).first()
             if user:
                 token = secrets.token_hex(16)
@@ -99,6 +102,7 @@ class PasswordResetRequestView(View):
                 )
             return redirect("users:password_reset_done")
         return render(request, "password_reset_request.html", {"form": form})
+
 
 class PasswordResetConfirmView(View):
     def get(self, request, token):

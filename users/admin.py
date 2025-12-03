@@ -11,4 +11,3 @@ class UsersAdmin(admin.ModelAdmin):
         "email",
         "phone_number",
     )
-

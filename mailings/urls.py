@@ -2,24 +2,10 @@ from django.urls import path
 from django.views.decorators.cache import cache_page
 
 from mailings.apps import MailingsConfig
-from mailings.views import (
-    EmailListView,
-    EmailDetailView,
-    EmailDeleteView,
-    EmailUpdateView,
-    EmailCreateView,
-    RecipientDetailView,
-    RecipientListView,
-    RecipientCreateView,
-    RecipientUpdateView,
-    RecipientDeleteView,
-    MailingCreateView,
-    MailingUpdateView,
-    MailingDeleteView,
-    MailingDetailView,
-    MailingListView,
-    MailingsRunView, MailingReportView, DisableMailingView
-)
+from mailings.views import (DisableMailingView, EmailCreateView, EmailDeleteView, EmailDetailView, EmailListView,
+                            EmailUpdateView, MailingCreateView, MailingDeleteView, MailingDetailView, MailingListView,
+                            MailingReportView, MailingsRunView, MailingUpdateView, RecipientCreateView,
+                            RecipientDeleteView, RecipientDetailView, RecipientListView, RecipientUpdateView)
 
 app_name = MailingsConfig.name
 
@@ -42,5 +28,4 @@ urlpatterns = [
     path("mailing/<int:pk>/send/", MailingsRunView.as_view(), name="mailing_send"),
     path("mailing/reports/", MailingReportView.as_view(), name="mailings_report"),
     path("mailing/<int:pk>/disable/", DisableMailingView.as_view(), name="disable_mailing"),
-
 ]

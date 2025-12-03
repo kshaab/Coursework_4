@@ -1,8 +1,9 @@
-from django.urls import path
 from django.contrib.auth.views import LoginView, LogoutView
+from django.urls import path
+
 from users.apps import UsersConfig
-from users.views import UserCreateView, UserUpdateView, UserDetailView, BlockUserView, UserListView, email_verification, \
-    PasswordResetRequestView, PasswordResetConfirmView
+from users.views import (BlockUserView, PasswordResetConfirmView, PasswordResetRequestView, UserCreateView,
+                         UserDetailView, UserListView, UserUpdateView, email_verification)
 
 app_name = UsersConfig.name
 
