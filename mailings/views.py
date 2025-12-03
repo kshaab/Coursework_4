@@ -1,3 +1,5 @@
+from django.utils import timezone
+
 from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy, reverse
@@ -11,12 +13,18 @@ from mailings.services import MailingAttemptService
 
 class HomeView(TemplateView):
     template_name = "index.html"
+
     def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context["mailings_count"] = Mailing.objects.count()
-        context["active_mailings_count"] = Mailing.objects.filter(status="Запущена").count()
-        context["unique_recipients_count"] = Recipient.objects.values("email").distinct().count()
-        return context
+            context = super().get_context_data(**kwargs)
+            now = timezone.now()
+            context["mailings_count"] = Mailing.objects.count()
+            context["active_mailings_count"] = Mailing.objects.filter(
+                status="started",
+                first_send__lte=now,
+                last_send__gte=now,
+            ).count()
+            context["unique_recipients_count"] = Recipient.objects.values("email").distinct().count()
+            return context
 
 class EmailCreateView(CreateView):
     model = Email
@@ -145,6 +153,11 @@ class MailingUpdateView(UpdateView):
     def get_success_url(self):
         return reverse("mailings:mailing_detail", args=[self.kwargs.get("pk")])
 
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["users"] = self.request.user
+        return kwargs
+
 
 class MailingDeleteView(DeleteView):
     model = Mailing
@@ -185,7 +198,7 @@ class MailingReportView(ListView):
     def get_queryset(self):
         user = self.request.user
         if user.has_perm("mailings.can_view_all_mailings"):
-            return MailingAttempt.objects.all().order_by("-date_time")
+            return MailingAttempt.objects.select_related("mailing").order_by("-date_time")
         return MailingAttempt.objects.filter(
             mailing__owner=user
         ).order_by("-date_time")

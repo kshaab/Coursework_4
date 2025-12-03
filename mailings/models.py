@@ -44,7 +44,7 @@ class Recipient(models.Model):
 class Mailing(models.Model):
     status_choices = [
         ("created", "Рассылка создана"),
-        ("started", "Рассылка запущенна"),
+        ("started", "Рассылка запущена"),
         ("finished", "Рассылка завершена"),
     ]
 

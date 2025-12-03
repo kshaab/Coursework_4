@@ -4,8 +4,8 @@
 {% block content %}
 <div class="container mt-5" style="max-width: 600px;">
     <div class="card p-4 text-center">
-        {% if user_obj.profile.avatar %}
-        <img src="{{ user_obj.profile.avatar.url }}"
+        {% if user.avatar %}
+        <img src="{{ user.avatar.url }}"
              class="rounded-circle mb-3"
              alt="Аватар"
              style="width: 120px; height: 120px; object-fit: cover;">
@@ -13,12 +13,11 @@
         <img src="{% static 'img/default-avatar.png' %}" alt="Аватар">
         {% endif %}
 
-        <h3>{{ user_obj.username }}</h3>
-        <p>Email: {{ user_obj.email }}</p>
-        <p>ФИО: {{ user_obj.get_full_name }}</p>
-        <p>Телефон: {{ user_obj.profile.phone|default:'Не указан' }}</p>
+        <p>Email: {{ user.email }}</p>
+        <p>Телефон: {{ user.phone_number|default:'Не указан' }}</p>
 
         <a href="{% url 'users:profile_edit' %}" class="btn btn-primary mt-3">Редактировать профиль</a>
+        <a href="{% url 'users:password_reset' %}" class="btn btn-primary mt-3">Изменить пароль</a>
     </div>
 </div>
 {% endblock %}

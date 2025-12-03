@@ -1,7 +1,8 @@
 from django.urls import path
 from django.contrib.auth.views import LoginView, LogoutView
 from users.apps import UsersConfig
-from users.views import UserCreateView, UserUpdateView, UserDetailView, BlockUserView, UserListView
+from users.views import UserCreateView, UserUpdateView, UserDetailView, BlockUserView, UserListView, email_verification, \
+    PasswordResetRequestView, PasswordResetConfirmView
 
 app_name = UsersConfig.name
 
@@ -13,4 +14,7 @@ urlpatterns = [
     path("profile/", UserDetailView.as_view(), name="profile"),
     path("users/<int:pk>/block/", BlockUserView.as_view(), name="block_user"),
     path("users/", UserListView.as_view(), name="users_list"),
+    path("email-confirm/<str:token>/", email_verification, name="email-confirm"),
+    path("reset-password/", PasswordResetRequestView.as_view(), name="password_reset"),
+    path("reset-password/<str:token>/", PasswordResetConfirmView.as_view(), name="password_reset_confirm"),
 ]
