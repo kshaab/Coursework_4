@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .home-container {
+        height: 70vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .home-title {
+        font-size: 48px;
+        font-weight: bold;
+        margin-bottom: 40px;
+    }
+
+    .home-welcome {
+        font-size: 40px;
+        font-weight: 600;
+        margin-bottom: 40px;
+    }
+    .home-text {
+        font-size: 30px;
+        font-weight: 350;
+        margin-bottom: 25px;
+    }
+
+
+</style>
+<div class="home-container">
+    <div class="home-title">SendFlow</div>
+    <div class="home-welcome">Добро пожаловать в наш сервис рассылок!</div>
+    <div class="home-text"> Всего рассылок: <strong>{{ mailings_count }}</strong></div>
+    <div class="home-text"> Активных рассылок: <strong>{{ active_mailings_count }}</strong></div>
+    <div class="home-text"> Уникальных получателей: <strong>{{ unique_recipients_count }}</strong></div>
+</div>
+{% endblock %}

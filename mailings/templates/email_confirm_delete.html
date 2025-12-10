@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Удалить сообщение{% endblock %}
+
+{% block content %}
+<h2>Удалить сообщение?</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-primary">Удалить</button>
+    <a href="{% url 'mailings:email'%}" class="btn btn-danger">Отмена</a>
+</form>
+{% endblock %}

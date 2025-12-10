@@ -1,0 +1,37 @@
+<div class="d-flex flex-column flex-md-row align-items-center p-3 px-md-4 mb-3 bg-white border-bottom box-shadow">
+    <h5 class="my-0 fw-bold">SendFlow</h5>
+    <nav class="ms-auto">
+        <a class="p-2 btn btn-outline-primary" href="/">Главная</a>
+        {% if user.is_authenticated %}
+            {% if perms.mailings.can_view_all_emails %}
+                <a href="{% url 'mailings:email' %}" class="p-2 btn btn-outline-primary" >Все сообщения</a>
+            {% else %}
+                <a href="{% url 'mailings:email' %}" class="p-2 btn btn-outline-primary" >Мои сообщения</a>
+            {% endif %}
+            {% if perms.mailings.can_view_all_recipients %}
+                <a href="{% url 'mailings:recipients' %}" class="p-2 btn btn-outline-primary" >Все получатели</a>
+            {% else %}
+                <a href="{% url 'mailings:recipients' %}" class="p-2 btn btn-outline-primary" >Мои получатели</a>
+            {% endif %}
+            {% if perms.mailings.can_view_all_mailings %}
+                <a href="{% url 'mailings:mailing' %}" class="p-2 btn btn-outline-primary" > Все Рассылки</a>
+            {% else %}
+                <a href="{% url 'mailings:mailing' %}" class="p-2 btn btn-outline-primary" > Мои Рассылки</a>
+                <a class="p-2 btn btn-outline-primary" href="{% url 'mailings:mailings_report' %}">
+                   Мои попытки рассылок
+               </a>
+            {% endif %}
+            {% if perms.mailings.can_view_all_users%}
+                <a href="{% url 'users:users_list' %}" class="p-2 btn btn-outline-primary" > Все пользователи</a>
+                <a class="p-2 btn btn-outline-primary" href="{% url 'mailings:mailings_report' %}">
+                   Попытки рассылок
+                </a>
+            {% endif %}
+            <a class="p-2 btn btn-outline-primary" href="{% url 'users:profile' %}">Профиль</a>
+            <a class="p-2 btn btn-outline-primary" href="{% url 'users:logout' %}">Выход</a>
+        {% else %}
+            <a class="p-2 btn btn-outline-primary" href="{% url 'users:registration' %}">Регистрация</a>
+            <a class="p-2 btn btn-outline-primary" href="{% url 'users:login' %}">Вход</a>
+        {% endif %}
+    </nav>
+</div>

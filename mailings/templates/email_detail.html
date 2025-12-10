@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container my-5">
+    <div class="card shadow-sm border-0 p-4">
+        <h1 class="mb-4 text-center">{{ email.subject }}</h1>
+
+        <pre style="white-space: pre-wrap; font-size: 1.15rem; line-height: 1.6;">
+{{ email.message }}
+        </pre>
+      <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+      <a href="{% url 'mailings:email' %}" class="btn btn-outline-primary px-4">
+           Назад
+       </a>
+         {% if user.is_authenticated %}
+             {% if email.owner == user %}
+             <a href="{% url 'mailings:email_update' email.id %}" class="btn btn-primary px-4">Редактировать</a>
+             <a href="{% url 'mailings:email_delete' email.id %}" class="btn btn-danger px-4">Удалить</a>
+             {% endif %}
+         {% endif %}
+      </div>
+    </div>
+</div>
+{% endblock %}

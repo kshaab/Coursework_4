@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<h2>Попытки рассылок</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID рассылки</th>
+            <th>Дата</th>
+            <th>Статус</th>
+            <th>Ответ почтового сервера</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for attempt in attempts %}
+        <tr>
+            <td>{{ attempt.mailing.id }}</td>
+            <td>{{ attempt.date_time|date:"d.m.Y H:i" }}</td>
+            <td>{{ attempt.status }}</td>
+            <td>{{ attempt.server_response }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

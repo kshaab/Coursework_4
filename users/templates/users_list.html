@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% if perms.users.can_view_all_users %}
+    <h2>Пользователи сервиса</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Статус</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users%}
+            <tr>
+                <td>{{ user.email }}</td>
+                <td>{{ user.is_active|yesno:"Активен,Заблокирован" }}</td>
+            {% if perms.users.can_block_users %}
+                {% if user.is_active %}
+                <td>
+                    <a href="{% url 'users:block_user' user.id %}" class="btn btn-danger">
+                        Заблокировать
+                    </a>
+                </td>
+               {% else %}
+                    <td>
+                    <a href="{% url 'users:block_user' user.id %}" class="btn btn-success">
+                        Разблокировать
+                    </a>
+                    </td>
+                {% endif %}
+            {% endif %}
+            </tr>
+            {% endfor %}
+{% endif %}
+        </tbody>
+    </table>
+{% endblock %}
+
+

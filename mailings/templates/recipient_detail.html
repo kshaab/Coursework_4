@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4">
+                    <h2 class="card-title mb-4 text-center">
+                        {{ recipient.full_name }}
+                    </h2>
+                    <p class="fs-5 mb-2">
+                        <strong>Почта:</strong> {{ recipient.email }}
+                    </p>
+                    <p class="fs-5 mb-4">
+                        <strong>Комментарий:</strong><br>
+                        {{ recipient.comment }}
+                    </p>
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{% url 'mailings:recipients' %}"
+                           class="btn btn-outline-primary px-4">
+                            Назад
+                        </a>
+                        <div>
+                            {% if user.is_authenticated %}
+                                {% if recipient.owner == user %}
+                            <a href="{% url 'mailings:recipient_update' recipient.id %}"
+                               class="btn btn-primary px-4 me-2">
+                                Редактировать
+                            </a>
+                            <a href="{% url 'mailings:recipient_delete' recipient.id %}"
+                               class="btn btn-danger px-4">
+                                Удалить
+                            </a>
+                                {% endif %}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
