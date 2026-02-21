@@ -1,4 +1,4 @@
-# SendFlow
+# Send Flow
 
 ## Содержание 📚
 
@@ -108,7 +108,7 @@ http://127.0.0.1:8000/
 
 **Превью проекта** 🖼️
 
-![Превью сайта](https://github.com/kshaab/Online-Store-Django/blob/main/preview3.png)
+![Превью сайта](https://github.com/kshaab/Send-Flow/blob/master/preview4.png)
 
 ## Зависимости
 
